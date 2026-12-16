@@ -10,6 +10,8 @@ projects: [brain-core]
 
 # SDK overview
 
+The software development kit (SDK) surface of Brain Core: what its two entry points export.
+
 Every export with its full signature is in the [generated reference](/brain-core/sdk/reference). This page says what each is for.
 
 ## `@marlinjai/brain-core`
@@ -21,7 +23,7 @@ Every export with its full signature is in the [generated reference](/brain-core
 | `createUserAuthMiddleware`, `UserAuthMiddlewareOptions` | middleware | user tokens from a header or cookie |
 | `ApiError`, `createErrorHandler` | errors | see [Errors](/brain-core/guides/errors) |
 | `generateApiKey`, `hashApiKey`, `verifyApiKey`, `timingSafeEqual`, `generateId` | crypto | see [API keys](/brain-core/concepts/api-keys) |
-| `uuidSchema`, `apiKeySchema`, `cursorSchema`, `workspaceSlugSchema` | Zod schemas | a UUID; a key starting with `sk_live_` or `sk_test_`; an optional standard base64 cursor; a slug of 1 to 100 lowercase letters, digits and inner hyphens |
+| `uuidSchema`, `apiKeySchema`, `cursorSchema`, `workspaceSlugSchema` | Zod schemas | a universally unique identifier (UUID); a key starting with `sk_live_` or `sk_test_`; an optional standard base64 cursor; a slug of 1 to 100 lowercase letters, digits and inner hyphens |
 | `API_KEY_PREFIX_LIVE`, `API_KEY_PREFIX_TEST`, `RETRY_CONFIG` | constants | `sk_live_`, `sk_test_`, and the retry defaults below |
 
 Types:
@@ -29,7 +31,7 @@ Types:
 - `BaseTenant` (`id`, `name`, `apiKeyHash`, `createdAt`, `updatedAt`) and `BaseWorkspace` (`id`, `tenantId`, `name`, `slug`, `metadata`): the fields every service's tenant and workspace have; services extend them with their own, such as quotas.
 - `BaseUser` (`id`, `email`, `createdAt`, `updatedAt`), `BaseUserContext`, `BaseTenantContext`.
 - `BaseEnv` (`ENVIRONMENT`, optional `ADMIN_API_KEY`), `BaseVariables` (`tenant`, `requestId`) and `BaseAppEnv<Bindings, Variables>`, the Hono environment type built from them.
-- `ApiErrorResponse`: the `{ error: { code, message, details? } }` body every error becomes.
+- `ApiErrorResponse`: the `{ error: { code, message, details? } }` JavaScript Object Notation (JSON) body every error becomes.
 
 Timestamps in the base types are numbers; what they count is up to the service.
 

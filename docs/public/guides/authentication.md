@@ -12,7 +12,7 @@ projects: [brain-core]
 
 All three middlewares throw `ApiError.unauthorized(...)` (status 401, code `UNAUTHORIZED`) when a request is refused, so register [`createErrorHandler`](/brain-core/guides/errors) or your own `onError` to turn that into a response.
 
-## Tenant API keys: `createAuthMiddleware`
+## Tenant application programming interface (API) keys: `createAuthMiddleware`
 
 ```ts
 app.use('/v1/*', createAuthMiddleware({
@@ -61,11 +61,11 @@ app.use('/account/*', createUserAuthMiddleware({
 // later: c.get('user')
 ```
 
-With `tokenSource: 'bearer'` the token comes from `Authorization: Bearer <token>`; with `'cookie'` from the named cookie in the `Cookie` header. `verifyToken` decides what a valid token is (a JWT check, a session lookup) and returns the user or `null`. Creating the middleware with `tokenSource: 'cookie'` and no `cookieName` throws at once.
+With `tokenSource: 'bearer'` the token comes from `Authorization: Bearer <token>`; with `'cookie'` from the named cookie in the `Cookie` header. `verifyToken` decides what a valid token is (a JSON Web Token (JWT) check, a session lookup) and returns the user or `null`. Creating the middleware with `tokenSource: 'cookie'` and no `cookieName` throws at once.
 
 | Request | Message |
 |---|---|
 | bearer: no header | `Missing Authorization header` |
-| bearer: not `Bearer `, or `Bearer` with no token | `Invalid Authorization header format. Expected: Bearer {token}` |
+| bearer: not `Bearer `, or `Bearer` with no token (header values are trimmed, so `Bearer ` arrives as `Bearer`) | `Invalid Authorization header format. Expected: Bearer {token}` |
 | cookie: cookie absent or empty | `Missing <cookieName> cookie` |
 | `verifyToken` returns `null` | `Invalid or expired token` |
