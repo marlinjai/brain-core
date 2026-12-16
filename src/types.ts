@@ -1,5 +1,5 @@
 /**
- * Base tenant — each Brain service extends with its own quota fields
+ * Base tenant: each Brain service extends it with its own fields, such as quotas
  */
 export interface BaseTenant {
   id: string;
@@ -10,7 +10,7 @@ export interface BaseTenant {
 }
 
 /**
- * Base workspace — each Brain service extends with its own quota fields
+ * Base workspace: each Brain service extends it with its own fields, such as quotas
  */
 export interface BaseWorkspace {
   id: string;
@@ -45,7 +45,7 @@ export interface BaseEnv {
 }
 
 /**
- * Base Hono AppEnv type — generic over Bindings and Variables
+ * Base Hono environment type, generic over Bindings and Variables
  */
 export type BaseAppEnv<
   B extends BaseEnv = BaseEnv,
@@ -56,7 +56,7 @@ export type BaseAppEnv<
 };
 
 /**
- * Base user — services extend with their own fields (roles, permissions, etc.)
+ * Base user: services extend it with their own fields (roles, permissions)
  */
 export interface BaseUser {
   id: string;

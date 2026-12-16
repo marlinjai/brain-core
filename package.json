@@ -46,7 +46,8 @@
     "release": "semantic-release",
     "prepare": "husky",
     "check:consumer-types": "node scripts/check-consumer-types.mjs",
-    "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm check:consumer-types"
+    "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm check:consumer-types",
+    "docs:sdk": "typedoc"
   },
   "peerDependencies": {
     "hono": "^4.0.0",
@@ -70,6 +71,8 @@
     "husky": "^9.1.7",
     "semantic-release": "^25.0.9",
     "tsup": "^9.0.0",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
     "zod": "^4.6.7"

@@ -1,3 +1,9 @@
+/**
+ * Server entry: Hono authentication middlewares, API key crypto, ApiError and the error handler, base types and Zod schemas.
+ *
+ * @packageDocumentation
+ * @module brain-core
+ */
 // Errors
 export { ApiError, createErrorHandler } from './errors';
 
