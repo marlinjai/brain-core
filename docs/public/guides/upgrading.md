@@ -12,7 +12,7 @@ projects: [brain-core]
 
 ## 2.x to 3.0
 
-`BaseEnv` no longer has `DB: D1Database`. It now holds only what Brain Core reads from `c.env`: `ENVIRONMENT` and the optional `ADMIN_API_KEY`. The package's type declarations no longer reference Cloudflare Workers types, so they typecheck in any project, also with `skipLibCheck: false`.
+`BaseEnv` no longer has `DB: D1Database` (a binding to Cloudflare D1, Cloudflare's hosted SQLite database). It now holds only what Brain Core reads from `c.env`: `ENVIRONMENT` and the optional `ADMIN_API_KEY`. The package's type declarations no longer reference Cloudflare Workers types, so they typecheck in any project, also with `skipLibCheck: false`.
 
 If your bindings relied on `DB` from `BaseEnv`, declare it in your own type:
 
