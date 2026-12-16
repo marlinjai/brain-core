@@ -1,3 +1,19 @@
+# [3.0.0](https://github.com/[secure]/[secure]-core/compare/v2.0.0...v3.0.0) (2026-12-16)
+
+
+* fix(types)!: published types no longer need Cloudflare Workers types ([#7](https://github.com/[secure]/[secure]-core/issues/7)) ([5d82970](https://github.com/[secure]/[secure]-core/commit/5d829700690f9c2249db530552941927cd5ef361))
+
+
+### BREAKING CHANGES
+
+* BaseEnv no longer has a `DB` property. A service that
+relied on it declares `DB` in its own bindings type that extends BaseEnv.
+
+
+Claude-Session: https://claude.ai/code/session_01JBiyDxeMPrTmd957qzD8KM
+
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+
 # [2.0.0](https://github.com/marlinjai/brain-core/compare/v1.0.0...v2.0.0) (2026-11-08)
 
 
