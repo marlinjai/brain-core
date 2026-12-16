@@ -4,7 +4,7 @@
     "access": "public"
   },
   "version": "2.0.0",
-  "description": "Shared infrastructure for Brain services (auth, crypto, errors, types)",
+  "description": "Shared building blocks for Brain services on Hono: API key auth, crypto, errors, types and schemas",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -44,7 +44,9 @@
     "docs:dev": "clearify dev",
     "docs:build": "clearify build",
     "release": "semantic-release",
-    "prepare": "husky"
+    "prepare": "husky",
+    "check:consumer-types": "node scripts/check-consumer-types.mjs",
+    "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm check:consumer-types"
   },
   "peerDependencies": {
     "hono": "^4.0.0",
@@ -59,7 +61,6 @@
     }
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260702.1",
     "@commitlint/cli": "^20.5.3",
     "@commitlint/config-conventional": "^20.5.3",
     "@marlinjai/clearify": "^2.2.2",
@@ -78,9 +79,8 @@
     "core",
     "auth",
     "crypto",
-    "cloudflare",
-    "workers",
-    "shared"
+    "shared",
+    "hono"
   ],
   "author": "marlinjai",
   "license": "MIT",

@@ -82,12 +82,16 @@ export function createAdminAuthMiddleware() {
       throw ApiError.unauthorized('Invalid admin key');
     }
 
-    // Use crypto.subtle.timingSafeEqual (Workers) or fallback to constant-time comparison
+    // A runtime's own constant-time comparison where it has one on
+    // crypto.subtle (some edge runtimes do), else a constant-time loop.
+    const subtle = crypto.subtle as SubtleCrypto & {
+      timingSafeEqual?: (a: ArrayBufferView, b: ArrayBufferView) => boolean;
+    };
     let isEqual: boolean;
-    if (typeof crypto.subtle?.timingSafeEqual === 'function') {
-      isEqual = crypto.subtle.timingSafeEqual(a, b);
+    if (typeof subtle?.timingSafeEqual === 'function') {
+      isEqual = subtle.timingSafeEqual(a, b);
     } else {
-      // Node.js fallback — constant-time byte comparison
+      // Constant-time byte comparison
       let result = 0;
       for (let i = 0; i < a.byteLength; i++) {
         result |= (a[i] ?? 0) ^ (b[i] ?? 0);

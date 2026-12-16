@@ -35,10 +35,11 @@ export interface BaseVariables<T = BaseTenant> extends BaseTenantContext<T> {
 }
 
 /**
- * Base environment bindings common to all Brain services
+ * Environment values every Brain service reads from Hono's `c.env`:
+ * `createErrorHandler` reads `ENVIRONMENT`, `createAdminAuthMiddleware`
+ * reads `ADMIN_API_KEY`. Extend it with your own bindings.
  */
 export interface BaseEnv {
-  DB: D1Database;
   ENVIRONMENT: 'development' | 'staging' | 'production';
   ADMIN_API_KEY?: string;
 }
