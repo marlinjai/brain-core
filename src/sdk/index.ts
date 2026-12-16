@@ -1,3 +1,9 @@
+/**
+ * Client entry for SDKs: error classes, retry configuration and request defaults. Needs neither Hono nor Zod.
+ *
+ * @packageDocumentation
+ * @module brain-core-sdk
+ */
 export {
   BrainSdkError,
   AuthenticationError,

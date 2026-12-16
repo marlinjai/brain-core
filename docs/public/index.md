@@ -1,93 +1,40 @@
 ---
 title: Brain Core
-description: Shared infrastructure for Brain services
+description: Shared building blocks for Brain services on Hono, API key auth, crypto, errors, types and schemas
 order: 0
 icon: "⚙️"
-summary: Documentation for Brain Core, the shared infrastructure library providing auth middleware, crypto utilities, error handling, types, and validation schemas for all Brain services.
+summary: Brain Core (@marlinjai/brain-core) is the small library the Brain services share. It has Hono middlewares for API key, admin key and user token authentication, SHA-256 API key hashing with constant-time comparison, the ApiError class with a Hono error handler, base types, Zod schemas, and an SDK entry with error classes and retry defaults for client libraries.
 type: documentation
-tags: [brain-core, infrastructure, auth, crypto, shared-library]
+tags: [brain-core, overview, hono, auth, errors]
 projects: [brain-core]
 ---
 
 # Brain Core
 
-Shared infrastructure library used by Brain services (Storage Brain). Provides common auth, crypto, error handling, types, and validation schemas.
+`@marlinjai/brain-core` holds the code every Brain service would otherwise copy: authentication middlewares for [Hono](https://hono.dev), API key generation and hashing, one error class with a matching error handler, base types and a few Zod schemas. Storage Brain is built on it, and so are the SDKs that talk to Brain services.
 
-## Features
+It has two entry points:
 
-- **Auth Middleware** — Factory functions for API key authentication (`createAuthMiddleware`, `createAdminAuthMiddleware`) and user/session authentication (`createUserAuthMiddleware`)
-- **Crypto Utilities** — API key generation, hashing, and verification with timing-safe comparison
-- **Error Handling** — Standardized `ApiError` class with static factory methods and `createErrorHandler` factory
-- **Base Types** — `BaseTenant`, `BaseWorkspace`, `BaseTenantContext`, `BaseUser`, `BaseUserContext`, `BaseAppEnv`, `BaseVariables`, `ApiErrorResponse`, and shared env bindings
-- **Validation Schemas** — Reusable Zod schemas for UUIDs, API keys, cursors, and workspace slugs
+| Import | For | Needs |
+|---|---|---|
+| `@marlinjai/brain-core` | servers: middlewares, crypto, errors, types, schemas | `zod` 4.6.7 or later; `hono` 4 for the middleware and handler types |
+| `@marlinjai/brain-core/sdk` | client libraries: error classes, retry and timeout defaults | nothing |
 
-## Exports
+Both are published as ES modules and CommonJS, with type declarations that need no runtime-specific types.
 
-Brain Core has two entry points:
+## Install
 
-| Entry Point | Import Path | Use Case |
-|-------------|------------|----------|
-| Server | `@marlinjai/brain-core` | API workers (auth, crypto, errors, types, schemas) |
-| SDK | `@marlinjai/brain-core/sdk` | Client SDKs (errors, retry config, constants) |
-
-### Server Exports
-
-**Auth Middleware:**
-- `createAuthMiddleware(options: AuthMiddlewareOptions)` — tenant API key authentication
-- `createAdminAuthMiddleware()` — admin API key authentication (constant-time comparison)
-- `createUserAuthMiddleware(options: UserAuthMiddlewareOptions)` — user/session token authentication (Bearer or cookie)
-
-**Auth Types:**
-- `AuthMiddlewareOptions<T>` — config for tenant auth (apiKeySchema, lookupTenant callback)
-- `UserAuthMiddlewareOptions<U>` — config for user auth (verifyToken callback, tokenSource, cookieName, contextKey)
-
-**Error Handling:**
-- `ApiError` — base API error class with `statusCode`, `code`, `message`, and optional `details`
-- `createErrorHandler()` — Hono error handler factory (handles ApiError, ZodError, and unexpected errors)
-
-**ApiError Static Factory Methods:**
-
-| Method | Status | Code |
-|--------|--------|------|
-| `ApiError.badRequest(message, details?)` | 400 | `BAD_REQUEST` |
-| `ApiError.unauthorized(message?)` | 401 | `UNAUTHORIZED` |
-| `ApiError.forbidden(message?)` | 403 | `FORBIDDEN` |
-| `ApiError.notFound(message?)` | 404 | `NOT_FOUND` |
-| `ApiError.conflict(message)` | 409 | `CONFLICT` |
-| `ApiError.quotaExceeded(message?)` | 403 | `QUOTA_EXCEEDED` |
-| `ApiError.internal(message?)` | 500 | `INTERNAL_ERROR` |
-
-**Base Types:**
-- `BaseTenant` — tenant with id, name, apiKeyHash, timestamps
-- `BaseWorkspace` — workspace with id, tenantId, name, slug, metadata
-- `BaseTenantContext<T>` — context with tenant attached
-- `BaseUser` — user with id, email, timestamps
-- `BaseUserContext<U>` — context with user attached
-- `BaseVariables<T>` — Hono variables (tenant + requestId)
-- `BaseAppEnv<B, V>` — Hono AppEnv type generic over Bindings and Variables
-- `BaseEnv` — base environment bindings (DB, ENVIRONMENT, ADMIN_API_KEY)
-- `ApiErrorResponse` — standard error response shape (`{ error: { code, message, details? } }`)
-
-### SDK Exports
-
-**Error Classes:**
-
-| Class | Code | Status | Use Case |
-|-------|------|--------|----------|
-| `BrainSdkError` | (base class) | — | Base error for all SDK errors |
-| `AuthenticationError` | `AUTHENTICATION_ERROR` | 401 | Invalid or missing API key |
-| `NotFoundError` | `NOT_FOUND` | 404 | Resource not found |
-| `ValidationError` | `VALIDATION_ERROR` | 400 | Request validation failed |
-| `QuotaExceededError` | `QUOTA_EXCEEDED` | 403 | Quota limit reached |
-| `NetworkError` | `NETWORK_ERROR` | — | Connection issues |
-| `ConflictError` | `CONFLICT` | 409 | Resource already exists or version mismatch |
-
-## Usage
-
-```typescript
-// Server-side (Cloudflare Worker)
-import { createAuthMiddleware, ApiError, generateApiKey } from '@marlinjai/brain-core';
-
-// Client SDK
-import { BrainSdkError, RETRY_CONFIG } from '@marlinjai/brain-core/sdk';
+```bash
+npm install @marlinjai/brain-core zod hono
 ```
+
+`zod` and `hono` are optional peer dependencies: a client library that imports only `@marlinjai/brain-core/sdk` needs neither. The package runs wherever the Web Crypto API (`crypto.getRandomValues`, `crypto.subtle.digest`, `crypto.randomUUID`) is a global, which includes Node.js 22.18 and later (the supported range is `^22.18.0 || >=24.11.0`), Deno, Bun and edge runtimes.
+
+## What is in it
+
+- [Authentication](/brain-core/guides/authentication): `createAuthMiddleware` (tenant API keys), `createAdminAuthMiddleware` (one admin key), `createUserAuthMiddleware` (user tokens from a header or a cookie).
+- [Errors](/brain-core/guides/errors): `ApiError` with factory methods per status, and `createErrorHandler`, which turns `ApiError`, Zod errors and anything else into one JSON shape.
+- [API keys](/brain-core/concepts/api-keys): `generateApiKey`, `hashApiKey`, `verifyApiKey`, `timingSafeEqual`, `generateId`.
+- Base types (`BaseTenant`, `BaseWorkspace`, `BaseUser`, `BaseEnv`, `BaseAppEnv` and others) and schemas (`uuidSchema`, `apiKeySchema`, `cursorSchema`, `workspaceSlugSchema`), see the [SDK overview](/brain-core/sdk).
+
+Start with the [quickstart](/brain-core/quickstart). Upgrading from an earlier major version: [Upgrading](/brain-core/guides/upgrading).
