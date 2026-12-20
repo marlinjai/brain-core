@@ -4,7 +4,7 @@ layout: overview
 description: Shared building blocks for Brain services on Hono, application programming interface (API) key auth, crypto, errors, types and schemas
 order: 0
 icon: "⚙️"
-summary: Brain Core (@marlinjai/brain-core) is the small library the Brain services share. It holds the code every service would otherwise copy, such as authentication middlewares for Hono, API (application programming interface) key hashing, one error class with a matching error handler, base types and a few Zod schemas. A second entry point serves client libraries with error classes and retry defaults.
+summary: Brain Core is the small library the Brain services share, so none of them copies its authentication middlewares, API (application programming interface) key hashing, error handling or base types. A second entry point serves client libraries with error classes and retry defaults.
 audience: Developers who build a Brain service on Hono, or a client library (software development kit, SDK) that talks to one.
 features:
   - title: API key authentication
